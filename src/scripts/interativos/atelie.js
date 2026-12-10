@@ -67,9 +67,10 @@ export function iniciarAtelie() {
   const status = document.querySelector('#canvas-status');
   const confirmacao = document.querySelector('#limpar-dialogo');
   const etiqueta = document.querySelector('#atelie-etiqueta');
-  const selectPaleta = document.querySelector('#atelie-paleta-select');
+  const listaPaletas = document.querySelector('#atelie-paletas');
   const botoesTamanho = [...document.querySelectorAll('#atelie-tamanhos [data-tamanho]')];
   const paletas = textos.atelie.paletas;
+  const PREVIEW_CORES = 10;
 
   const estado = carregarEstado(paletas);
   let tamanho = estado.tamanho;
@@ -144,15 +145,40 @@ export function iniciarAtelie() {
     atualizarSelecaoCor();
   }
 
-  function montarSelectPaletas() {
-    selectPaleta.replaceChildren();
-    paletas.forEach(p => {
-      const opcao = document.createElement('option');
-      opcao.value = p.id;
-      opcao.textContent = p.nome;
-      selectPaleta.append(opcao);
+  function atualizarSelecaoPaleta() {
+    listaPaletas.querySelectorAll('.atelie-paleta-opcao').forEach(botao => {
+      const ativa = botao.dataset.paleta === paletaId;
+      botao.setAttribute('aria-selected', String(ativa));
+      botao.setAttribute('aria-pressed', String(ativa));
     });
-    selectPaleta.value = paletaId;
+  }
+
+  function montarListaPaletas() {
+    listaPaletas.replaceChildren();
+    paletas.forEach(p => {
+      const botao = criar('button', 'atelie-paleta-opcao');
+      botao.type = 'button';
+      botao.setAttribute('role', 'option');
+      botao.dataset.paleta = p.id;
+      botao.setAttribute('aria-label', p.nome);
+
+      const nome = criar('span', 'atelie-paleta-nome', p.nome);
+      const faixa = criar('span', 'atelie-paleta-previa');
+      faixa.setAttribute('aria-hidden', 'true');
+      const amostra = p.cores.length <= PREVIEW_CORES
+        ? p.cores
+        : p.cores.filter((_, i) => i % Math.ceil(p.cores.length / PREVIEW_CORES) === 0).slice(0, PREVIEW_CORES);
+      amostra.forEach(item => {
+        const swatch = criar('i', 'atelie-paleta-swatch');
+        swatch.style.background = item.valor;
+        faixa.append(swatch);
+      });
+
+      botao.append(nome, faixa);
+      botao.addEventListener('click', () => definirPaleta(p.id));
+      listaPaletas.append(botao);
+    });
+    atualizarSelecaoPaleta();
   }
 
   function atualizarBotoesTamanho() {
@@ -178,8 +204,9 @@ export function iniciarAtelie() {
   }
 
   function definirPaleta(id) {
-    if (!paletas.some(p => p.id === id)) return;
+    if (!paletas.some(p => p.id === id) || id === paletaId) return;
     paletaId = id;
+    atualizarSelecaoPaleta();
     montarCores();
     salvar();
   }
@@ -195,7 +222,7 @@ export function iniciarAtelie() {
 
   function pintar(ponto) { pixels[ponto.y * tamanho + ponto.x] = apagando ? null : cor; }
 
-  montarSelectPaletas();
+  montarListaPaletas();
   montarCores();
   atualizarBotoesTamanho();
   atualizarEtiqueta();
@@ -203,7 +230,6 @@ export function iniciarAtelie() {
   botoesTamanho.forEach(botao => {
     botao.addEventListener('click', () => definirTamanho(Number(botao.dataset.tamanho)));
   });
-  selectPaleta.addEventListener('change', () => definirPaleta(selectPaleta.value));
   borracha.addEventListener('click', () => { apagando = !apagando; atualizarSelecaoCor(); });
 
   canvas.addEventListener('pointerdown', evento => {
