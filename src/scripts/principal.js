@@ -12,6 +12,7 @@ import { iniciarPersonagens } from './interativos/personagens.js';
 import { iniciarCartinhas } from './interativos/cartinhas.js';
 import { iniciarAtelie } from './interativos/atelie.js';
 import { iniciarMemoria } from './interativos/memoria.js';
+import { iniciarSudoku } from './interativos/sudoku.js';
 
 aplicarTextos();
 preencherSprites();
@@ -21,4 +22,5 @@ iniciarPersonagens();
 iniciarCartinhas();
 iniciarAtelie();
 iniciarMemoria();
+iniciarSudoku();
 iniciarEntrada();
