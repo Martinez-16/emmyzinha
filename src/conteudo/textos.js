@@ -221,6 +221,28 @@ export const textos = {
     }
   },
 
+  // SUDOKU TEMÁTICO DA KUROMI
+  sudoku: {
+    etiqueta: "DESAFIO DA KUROMI",
+    titulo: "Sudoku da Kuromi",
+    subtitulo: "A Kuromi preparou um desafio só pra você ♡",
+    nivelRotulo: "Dificuldade",
+    tabuleiroRotulo: "Tabuleiro de Sudoku da Kuromi",
+    numerosRotulo: "Escolha um número para preencher",
+    niveis: ["Bem tranquilinho", "Tranquilo", "Intermediário", "Desafiador", "Expert", "Infernal"],
+    novo: "Novo desafio",
+    apagar: "Apagar número",
+    instrucao: "Escolha uma casa vazia e toque em um número. No teclado, use 1–9 para preencher, Delete para apagar e as setas para navegar.",
+    celula: "Linha {linha}, coluna {coluna}: {valor}{fixa}",
+    vazia: "vazia",
+    fixa: "dada",
+    usarNumero: "Preencher com {numero}",
+    comeco: "Nível {nivel}: {pistas} números para começar. Complete cada linha, coluna e quadrado sem repetir.",
+    progresso: "Boa! Continue preenchendo o tabuleiro.",
+    conflito: "Esse número não corresponde à solução. Você pode corrigir quando quiser.",
+    vitoria: "Sudoku completo! A Kuromi está orgulhosa de você ♡"
+  },
+
   // PÁGINA DE FOTOS — as legendas de cada foto ficam em fotos.js
   galeria: {
     etiqueta: "PEDACINHOS DA NOSSA HISTÓRIA",
